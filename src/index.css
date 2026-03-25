@@ -2,57 +2,125 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    --background: 35 46% 95%;
+    --foreground: 23 18% 11%;
+    --card: 34 54% 98%;
+    --card-foreground: 23 18% 11%;
+    --popover: 34 54% 98%;
+    --popover-foreground: 23 18% 11%;
+    --primary: 22 66% 31%;
+    --primary-foreground: 35 60% 97%;
+    --secondary: 34 28% 89%;
+    --secondary-foreground: 23 18% 11%;
+    --muted: 34 26% 88%;
+    --muted-foreground: 24 12% 37%;
+    --accent: 28 70% 50%;
+    --accent-foreground: 35 60% 97%;
+    --destructive: 0 74% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
+    --border: 28 29% 81%;
+    --input: 28 29% 81%;
+    --ring: 28 70% 50%;
+
+    --surface: 34 54% 98%;
+    --surface-alt: 34 35% 90%;
+    --line: 28 26% 78%;
+    --dark: 24 20% 12%;
+    --cta: 24 74% 48%;
+    --cream: 32 60% 95%;
+    --cream-soft: 32 35% 84%;
+
+    --radius: 1rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --background: 24 20% 10%;
+    --foreground: 35 60% 96%;
+    --card: 24 20% 14%;
+    --card-foreground: 35 60% 96%;
+    --popover: 24 20% 14%;
+    --popover-foreground: 35 60% 96%;
+    --primary: 28 75% 59%;
+    --primary-foreground: 24 20% 10%;
+    --secondary: 24 14% 20%;
+    --secondary-foreground: 35 60% 96%;
+    --muted: 24 14% 20%;
+    --muted-foreground: 33 20% 70%;
+    --accent: 28 75% 59%;
+    --accent-foreground: 24 20% 10%;
+    --destructive: 0 66% 44%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --border: 24 16% 25%;
+    --input: 24 16% 25%;
+    --ring: 28 75% 59%;
   }
-}
 
-@layer base {
   * {
     border-color: hsl(var(--border));
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
+    margin: 0;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  summary {
+    outline: none;
+  }
+
+  summary:focus-visible,
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+}
+
+@layer utilities {
+  .text-cream {
+    color: hsl(var(--cream));
+  }
+
+  .text-cream-soft {
+    color: hsl(var(--cream-soft));
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 18px 46px rgba(53, 30, 14, 0.18);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.72s ease, transform 0.72s ease;
+  }
+
+  .reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
